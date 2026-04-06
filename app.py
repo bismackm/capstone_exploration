@@ -26,7 +26,7 @@ try:
     st.sidebar.header("Controles de Visualización")
 
     # 1. Ajuste en el selector para incluir la opción de ver todos
-    lista_componentes = ["TODOS (Comparativa)"] + list(df['COMPONENTE'].dropna().unique())
+    lista_componentes = ["TODOS (Comparativa)"] + list(df['LIMITES_COMPONENTE'].dropna().unique())
     componente_seleccionado = st.sidebar.selectbox(
         "Seleccionar Componente:",
         options=lista_componentes
@@ -65,7 +65,7 @@ try:
         mask = (df['FECHA_MUESTREO'].dt.date >= rango_fechas[0]) & (df['FECHA_MUESTREO'].dt.date <= rango_fechas[1])
     else:
         mask = (
-                (df['COMPONENTE'] == componente_seleccionado) &
+                (df['LIMITES_COMPONENTE'] == componente_seleccionado) &
                 (df['FECHA_MUESTREO'].dt.date >= rango_fechas[0]) &
                 (df['FECHA_MUESTREO'].dt.date <= rango_fechas[1])
         )
@@ -83,11 +83,11 @@ try:
         if componente_seleccionado == "TODOS (Comparativa)":
             df_agrupado = (
                 df_filtrado
-                .groupby([pd.Grouper(key='FECHA_MUESTREO', freq=freq), 'COMPONENTE'])
+                .groupby([pd.Grouper(key='FECHA_MUESTREO', freq=freq), 'LIMITES_COMPONENTE'])
                 .size()
                 .reset_index(name='Cantidad_Muestras')
             )
-            color_col = 'COMPONENTE'
+            color_col = 'LIMITES_COMPONENTE'
             titulo = f"Comparativa de Muestras de Todos los Componentes ({granularidad.lower()}s)"
 
         else:
